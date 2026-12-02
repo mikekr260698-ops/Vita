@@ -3652,7 +3652,9 @@
         showToast('Настройка входа Google...');
         return;
       }
-      const redirectUri = window.location.origin + window.location.pathname;
+      const cleanPath = window.location.pathname.replace(/\/index\.html$/i, '/');
+      const normalizedPath = cleanPath.endsWith('/') ? cleanPath : (cleanPath + '/');
+      const redirectUri = window.location.origin + normalizedPath;
       const statePayload = {
         nonce: Math.random().toString(36).slice(2, 10),
         invite: localPrefs.pendingInviteRole || '',
@@ -3680,7 +3682,8 @@
       const params = new URLSearchParams(hash.slice(1));
       const token = params.get('access_token');
       const stateRaw = params.get('state');
-      window.history.replaceState({}, document.title, window.location.pathname);
+      const cleanPath = window.location.pathname.replace(/\/index\.html$/i, '/');
+      window.history.replaceState({}, document.title, cleanPath.endsWith('/') ? cleanPath : (cleanPath + '/'));
 
       let oauthState = {};
       try {
