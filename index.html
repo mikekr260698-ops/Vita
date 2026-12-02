@@ -42,6 +42,24 @@
       } catch (e) {}
     })(window, document, 'script', 'webpushr-jssdk-alternative');
 
+    (function suppressWebpushrPopups() {
+      const kill = () => {
+        const ids = ['webpushr-prompt-wrapper', 'webpushr-notification-card-wrapper'];
+        ids.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.style.setProperty('display', 'none', 'important');
+            el.innerHTML = '';
+          }
+        });
+      };
+      if (typeof MutationObserver !== 'undefined') {
+        const obs = new MutationObserver(kill);
+        obs.observe(document.documentElement, { childList: true, subtree: true });
+      }
+      document.addEventListener('DOMContentLoaded', kill);
+    })();
+
     function syncStandaloneHeight() {
       try {
         const isStandalone = (window.navigator.standalone === true) || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
@@ -64,21 +82,31 @@
   </script>
 
   <style>
-    /* Прячем все всплывающие колокольчики и виджеты Webpushr по правилам iOS PWA */
+    /* Прячем все всплывающие колокольчики, баннеры и промпты Webpushr по правилам iOS PWA */
     #webpushr-bell,
     .webpushr-bell,
-    div[id*="webpushr-bell"],
-    div[class*="webpushr-bell"],
-    iframe[id*="webpushr"],
-    iframe[src*="webpushr"],
     #webpushr-bell-widget,
-    .webpushr-prompt,
     #webpushr-prompt,
-    .webpushr-optin-box {
+    .webpushr-prompt,
+    #webpushr-prompt-wrapper,
+    .webpushr-prompt-wrapper,
+    #webpushr-notification-card-wrapper,
+    .webpushr-notification-card,
+    .webpushr-lightbox-optin,
+    .webpushr-bell-optin,
+    .webpushr-optin-box,
+    #webpushr-subscription-button,
+    div[id*="webpushr"],
+    div[class*="webpushr"],
+    iframe[id*="webpushr"],
+    iframe[src*="webpushr"] {
       display: none !important;
       visibility: hidden !important;
       opacity: 0 !important;
       pointer-events: none !important;
+      width: 0 !important;
+      height: 0 !important;
+      overflow: hidden !important;
     }
 
     :root {

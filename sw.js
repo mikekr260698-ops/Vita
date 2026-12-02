@@ -1,6 +1,6 @@
 importScripts('https://cdn.webpushr.com/sw-server.min.js');
 
-const CACHE_NAME = 'vita-care-v2';
+const CACHE_NAME = 'vita-care-v3';
 const ASSETS = [
   './',
   './index.html',
